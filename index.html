@@ -152,6 +152,7 @@
       <span>Hui Qu<sup>2</sup></span>
       <span>Yijun Li<sup>2</sup></span>
       <span>Xingtai Li<sup>2</sup></span>
+      <span>Alan Yuille<sup>1</sup></span>
       <span>Zhe Lin<sup>2</sup></span>
       <span>He Zhang<sup>2</sup></span>
     </div>
@@ -320,7 +321,15 @@
 <section id="bibtex">
   <div class="container">
     <h2>BibTeX</h2>
-    <p class="sub" style="margin-bottom:0">Coming soon.</p>
+    <pre class="bib" style="padding-top:42px;"><button class="copy" type="button" id="copy-bibtex">Copy</button><code id="bibtex-code">@misc{zhang2026triactvideoobjectinsertion,
+      title={TriAct: Video Object Insertion with Action, Reaction, and Interaction},
+      author={Guofeng Zhang and Guoxian Song and Soo Ye Kim and Zhenghong Zhou and Yuqian Zhou and Hui Qu and Yijun Li and Xingtai Li and Alan Yuille and Zhe Lin and He Zhang},
+      year={2026},
+      eprint={2612.00393},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.00393},
+}</code></pre>
 
   </div>
 </section>
@@ -447,6 +456,18 @@
     b.onclick = () => setCmp(i); cs.appendChild(b);
   });
   setCmp(0);
+
+  // ---------------- BibTeX ----------------
+  document.getElementById("copy-bibtex").addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("bibtex-code").textContent);
+      this.textContent = "Copied!";
+      setTimeout(() => { this.textContent = "Copy"; }, 1800);
+    } catch (error) {
+      this.textContent = "Copy failed";
+      setTimeout(() => { this.textContent = "Copy"; }, 1800);
+    }
+  });
 
   // ---------------- lightbox ----------------
   const lb = document.getElementById("lightbox");
